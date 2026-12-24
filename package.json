@@ -1,0 +1,22 @@
+{
+  "name": "archivio-manilaart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catalogo di oggettistica, arredamento e articoli da regalo con area amministrativa.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed/cli.js",
+    "reset-password": "node server/cli/reset-password.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
+  }
+}
