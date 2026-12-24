@@ -1,5 +1,7 @@
 // Catalogue state: settings, category tree, products, favourites.
 
+import { api } from './paths.js';
+
 const FAV_KEY = 'archivio:preferiti';
 const DENSITY_KEY = 'archivio:densita';
 
@@ -26,7 +28,7 @@ export const store = {
   listeners: new Set(),
 
   async load() {
-    const [site, list] = await Promise.all([getJSON('/api/site'), getJSON('/api/products')]);
+    const [site, list] = await Promise.all([getJSON(api('/site')), getJSON(api('/products'))]);
     this.settings = site.settings;
     this.categories = site.categories;
     this.products = list.products;
@@ -130,7 +132,7 @@ export const store = {
 
   async detail(slug) {
     if (this.details.has(slug)) return this.details.get(slug);
-    const promise = getJSON(`/api/products/${encodeURIComponent(slug)}`).catch((e) => {
+    const promise = getJSON(api(`/products/${encodeURIComponent(slug)}`)).catch((e) => {
       this.details.delete(slug);
       throw e;
     });

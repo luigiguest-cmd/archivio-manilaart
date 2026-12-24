@@ -6,11 +6,12 @@ import { store } from '../store.js';
 import { cardHtml } from '../card.js';
 import { openInquiry } from '../inquiry.js';
 import { bindFavButtons } from './common.js';
+import { link } from '../paths.js';
 
 export function favoritesView() {
   const node = el(`<div class="favs">
     <section class="cat-head">
-      <nav class="crumbs mono"><a href="/">Home</a><span aria-hidden="true">/</span><span>Preferiti</span></nav>
+      <nav class="crumbs mono"><a href="${link('/')}">Home</a><span aria-hidden="true">/</span><span>Preferiti</span></nav>
       <h1 class="cat-head__title display" data-title>Preferiti</h1>
       <div class="cat-head__side"><p class="cat-head__desc">Una lista personale, salvata su questo dispositivo. Inviala in un’unica richiesta.</p><span class="cat-head__count num" data-count></span></div>
     </section>
@@ -25,7 +26,7 @@ export function favoritesView() {
     <div class="empty" data-empty hidden>
       <h2 class="display">Ancora niente</h2>
       <p>Tocca ${icon('heart', 'i--sm')} su un oggetto per aggiungerlo a questa lista.</p>
-      <a class="btn btn--ink" href="/catalogo">Sfoglia il catalogo ${icon('arrow-right', 'i--sm')}</a>
+      <a class="btn btn--ink" href="${link('/catalogo')}">Sfoglia il catalogo ${icon('arrow-right', 'i--sm')}</a>
     </div>
   </div>`);
   const grid = node.querySelector('[data-grid]');
@@ -87,7 +88,7 @@ export function notFoundView() {
     <span class="label">Errore 404</span>
     <h1 class="display">Non trovato</h1>
     <p class="prose">L’oggetto o la pagina che cerchi non è (più) in archivio.</p>
-    <a class="btn btn--ink" href="/catalogo">Torna al catalogo ${icon('arrow-right', 'i--sm')}</a>
+    <a class="btn btn--ink" href="${link('/catalogo')}">Torna al catalogo ${icon('arrow-right', 'i--sm')}</a>
   </section>`));
   return {
     name: 'notfound',

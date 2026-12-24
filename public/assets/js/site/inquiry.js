@@ -4,9 +4,10 @@ import { toast } from '../shared/toast.js';
 import { store } from './store.js';
 import { priceLabel } from './card.js';
 import { openSheet } from './sheet.js';
+import { link } from './paths.js';
 
 function message(products) {
-  const lines = products.map((p) => `• ${p.title} (N° ${p.code}) — ${priceLabel(p, { short: true })}\n  ${location.origin}/oggetto/${p.slug}`);
+  const lines = products.map((p) => `• ${p.title} (N° ${p.code}) — ${priceLabel(p, { short: true })}\n  ${location.origin}${link(`/oggetto/${p.slug}`)}`);
   const intro = products.length === 1
     ? `Buongiorno, vorrei ricevere informazioni su questo oggetto:`
     : `Buongiorno, vorrei ricevere informazioni su questi ${products.length} oggetti:`;

@@ -3,22 +3,23 @@ import { icon } from '../shared/icons.js';
 import { pad } from '../shared/format.js';
 import { animate, stagger, EASE } from '../shared/motion.js';
 import { store } from './store.js';
+import { link } from './paths.js';
 
 export function renderHeader(root, { onSearch }) {
   const s = store.settings;
   root.innerHTML = String(html`<div class="hdr__in">
-    <a class="brand" href="/" aria-label="${s.siteName} — home">
+    <a class="brand" href="${link('/')}" aria-label="${s.siteName} — home">
       <span class="brand__name display">${s.siteName}</span>
       <span class="brand__kicker mono">${s.siteKicker}</span>
     </a>
     <nav class="nav" aria-label="Principale">
-      <a class="nav__a" href="/catalogo" data-nav="catalog">Catalogo</a>
+      <a class="nav__a" href="${link('/catalogo')}" data-nav="catalog">Catalogo</a>
       <button class="nav__a" type="button" data-menu aria-expanded="false" aria-controls="menu">Categorie ${icon('chevron-down')}</button>
-      <a class="nav__a" href="/preferiti" data-nav="favorites">Preferiti <span class="nav__count num" data-fav-count></span></a>
+      <a class="nav__a" href="${link('/preferiti')}" data-nav="favorites">Preferiti <span class="nav__count num" data-fav-count></span></a>
     </nav>
     <div class="hdr__tools">
       <button class="icon-btn icon-btn--bare" type="button" data-search aria-label="Cerca (tasto /)">${icon('search')}</button>
-      <a class="icon-btn icon-btn--bare hdr__fav" href="/preferiti" aria-label="Preferiti">${icon('heart')}<span class="badge" data-fav-badge></span></a>
+      <a class="icon-btn icon-btn--bare hdr__fav" href="${link('/preferiti')}" aria-label="Preferiti">${icon('heart')}<span class="badge" data-fav-badge></span></a>
       <button class="icon-btn icon-btn--bare hdr__menu" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon('menu')}</button>
     </div>
   </div>`);
@@ -86,18 +87,18 @@ function createMenu(header) {
         <div>
           <div class="menu__cols">
             ${roots.map((r) => html`<div class="menu__col">
-              <a class="menu__root" href="/catalogo/${r.slug}" data-cat="${r.id}"><span class="display">${r.name}</span><span class="num">${pad(store.branchCount(r.id))}</span></a>
+              <a class="menu__root" href="${link(`/catalogo/${r.slug}`)}" data-cat="${r.id}"><span class="display">${r.name}</span><span class="num">${pad(store.branchCount(r.id))}</span></a>
               <ul class="menu__list">
-                ${store.children(r.id).map((c) => html`<li><a href="/catalogo/${c.slug}" data-cat="${c.id}"><span>${c.name}</span><span class="num">${pad(store.branchCount(c.id))}</span></a></li>`)}
+                ${store.children(r.id).map((c) => html`<li><a href="${link(`/catalogo/${c.slug}`)}" data-cat="${c.id}"><span>${c.name}</span><span class="num">${pad(store.branchCount(c.id))}</span></a></li>`)}
               </ul>
             </div>`)}
           </div>
           <div class="menu__all">
-            <a class="btn btn--line btn--sm" href="/catalogo">Tutto il catalogo <span class="num">${pad(store.products.length)}</span> ${icon('arrow-right', 'i--sm')}</a>
+            <a class="btn btn--line btn--sm" href="${link('/catalogo')}">Tutto il catalogo <span class="num">${pad(store.products.length)}</span> ${icon('arrow-right', 'i--sm')}</a>
             <span class="label">Esc per chiudere</span>
           </div>
           <div class="menu__extra">
-            <a href="/preferiti">Preferiti ${icon('heart')}</a>
+            <a href="${link('/preferiti')}">Preferiti ${icon('heart')}</a>
             <a href="#" data-menu-search>Cerca ${icon('search')}</a>
             ${contacts}
           </div>

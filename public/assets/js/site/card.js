@@ -2,6 +2,7 @@ import { html, raw } from '../shared/dom.js';
 import { icon } from '../shared/icons.js';
 import { price, AVAILABILITY } from '../shared/format.js';
 import { store } from './store.js';
+import { link } from './paths.js';
 
 export function priceLabel(p, { short = false } = {}) {
   const s = store.settings;
@@ -37,7 +38,7 @@ export function cardHtml(p, { eager = false, showFav = true } = {}) {
   const fav = store.isFav(p.id);
   const sub = p.materials.length ? p.materials.join(', ') : p.subtitle;
   return html`<article class="card ${p.availability === 'sold' ? 'is-sold' : ''}" data-key="${p.id}" data-id="${p.id}">
-    <a class="card__link" href="/oggetto/${p.slug}" aria-label="${p.title}">
+    <a class="card__link" href="${link(`/oggetto/${p.slug}`)}" aria-label="${p.title}">
       ${mediaHtml(p, { eager })}
       ${flags(p)}
       <div class="card__meta">

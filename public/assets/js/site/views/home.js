@@ -5,6 +5,7 @@ import { animate, stagger, revealText, EASE } from '../../shared/motion.js';
 import { store } from '../store.js';
 import { cardHtml, mediaHtml } from '../card.js';
 import { bindRail, bindFavButtons } from './common.js';
+import { link } from '../paths.js';
 
 export function homeView({ openSearch }) {
   const s = store.settings;
@@ -30,14 +31,14 @@ export function homeView({ openSearch }) {
             <div data-fade>
               <p class="hero__intro prose">${s.intro}</p>
               <div class="hero__cta">
-                <a class="btn btn--ink" href="/catalogo">Esplora il catalogo ${icon('arrow-right', 'i--sm')}</a>
+                <a class="btn btn--ink" href="${link('/catalogo')}">Esplora il catalogo ${icon('arrow-right', 'i--sm')}</a>
                 <button class="btn" type="button" data-search>${icon('search', 'i--sm')} Cerca</button>
               </div>
             </div>
           </div>
         </div>
         ${show ? html`<article class="card hero__show" data-id="${show.id}" data-show>
-          <a class="card__link" href="/oggetto/${show.slug}">
+          <a class="card__link" href="${link(`/oggetto/${show.slug}`)}">
             ${mediaHtml(show, { eager: true, alt: false })}
             <div class="hero__cap"><span class="mono muted">In vetrina · N° ${show.code}</span><span class="display">${show.title}</span></div>
           </a>
@@ -62,7 +63,7 @@ export function homeView({ openSearch }) {
         ${roots.map((c, i) => {
           const cover = store.coverOf(c.id);
           const kids = store.children(c.id);
-          return html`<li><a class="index__row" href="/catalogo/${c.slug}" data-cat="${c.id}">
+          return html`<li><a class="index__row" href="${link(`/catalogo/${c.slug}`)}" data-cat="${c.id}">
             <span class="index__n mono">${pad(i + 1)}</span>
             ${cover && cover.images[0] ? html`<img class="index__thumb" src="${cover.images[0].thumb}" alt="" loading="lazy">` : html`<span class="index__thumb"></span>`}
             <span><span class="index__name display">${c.name}</span>${kids.length ? html`<span class="index__subs">${kids.map((k) => k.name).join(' · ')}</span>` : c.description ? html`<span class="index__subs">${c.description}</span>` : ''}</span>
@@ -76,7 +77,7 @@ export function homeView({ openSearch }) {
     <section class="sec" data-sec>
       <header class="sec__hd"><span class="sec__n mono">03</span><h2 class="sec__title display">Ultimi arrivi</h2><span></span></header>
       <div class="grid grid--home">${latest.map((p) => cardHtml(p))}</div>
-      <div class="sec__more"><a class="btn btn--line" href="/catalogo">Tutto il catalogo · ${pad(store.products.length)} ${icon('arrow-right', 'i--sm')}</a></div>
+      <div class="sec__more"><a class="btn btn--line" href="${link('/catalogo')}">Tutto il catalogo · ${pad(store.products.length)} ${icon('arrow-right', 'i--sm')}</a></div>
     </section>
   </div>`));
 

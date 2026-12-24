@@ -3,6 +3,7 @@ import { icon } from '../shared/icons.js';
 import { animate, stagger, EASE } from '../shared/motion.js';
 import { store } from './store.js';
 import { mediaHtml, priceHtml } from './card.js';
+import { link } from './paths.js';
 
 function topTags(n = 8) {
   const count = new Map();
@@ -19,7 +20,7 @@ export function createSearch() {
     if (!list.length) return String(html`<p class="srch__none">Nessun oggetto per “${q}”. Prova con un materiale, un colore o una categoria.</p>`);
     return String(html`<ol class="srch__res">${list.slice(0, 30).map((p, i) => {
       const cat = store.catById.get(p.categories[0]);
-      return html`<li><a href="/oggetto/${p.slug}" data-i="${i}">
+      return html`<li><a href="${link(`/oggetto/${p.slug}`)}" data-i="${i}">
         ${mediaHtml(p, { alt: false })}
         <span class="mono code">N° ${p.code}</span>
         <span><span class="display">${p.title}</span><small>${[cat && cat.name, p.materials.join(', ')].filter(Boolean).join(' · ')}</small></span>
@@ -29,6 +30,8 @@ export function createSearch() {
   }
 
   function render(q) {
+    // Esc in a search field clears it and fires a last (debounced) input after closing
+    if (!node) return;
     const res = node.querySelector('[data-results]');
     const list = store.search(q);
     res.innerHTML = rows(list, q.trim());
@@ -57,7 +60,7 @@ export function createSearch() {
         <div class="srch__hint" data-hint>
           <span class="label">Prova</span>
           ${topTags().map((t) => html`<button class="chip" type="button" data-q="${t}">${t}</button>`)}
-          ${store.roots().map((c) => html`<a class="chip" href="/catalogo/${c.slug}">${c.name}</a>`)}
+          ${store.roots().map((c) => html`<a class="chip" href="${link(`/catalogo/${c.slug}`)}">${c.name}</a>`)}
         </div>
         <div data-results></div>
       </div>

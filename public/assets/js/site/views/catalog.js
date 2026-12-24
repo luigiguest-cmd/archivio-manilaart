@@ -7,6 +7,7 @@ import { store } from '../store.js';
 import { cardHtml } from '../card.js';
 import { openSheet } from '../sheet.js';
 import { bindFavButtons } from './common.js';
+import { link } from '../paths.js';
 
 const SORTS = {
   curated: 'In vetrina',
@@ -120,9 +121,9 @@ export function catalogView({ router }) {
     const trail = c ? store.ancestors(c.id) : [];
     return String(html`
       <nav class="crumbs mono" aria-label="Percorso">
-        <a href="/">Home</a><span aria-hidden="true">/</span>
-        ${c ? html`<a href="/catalogo">Catalogo</a>` : html`<span>Catalogo</span>`}
-        ${trail.map((t) => html`<span aria-hidden="true">/</span><a href="/catalogo/${t.slug}">${t.name}</a>`)}
+        <a href="${link('/')}">Home</a><span aria-hidden="true">/</span>
+        ${c ? html`<a href="${link('/catalogo')}">Catalogo</a>` : html`<span>Catalogo</span>`}
+        ${trail.map((t) => html`<span aria-hidden="true">/</span><a href="${link(`/catalogo/${t.slug}`)}">${t.name}</a>`)}
         ${c ? html`<span aria-hidden="true">/</span><span>${c.name}</span>` : ''}
       </nav>
       <h1 class="cat-head__title display" data-title>${c ? c.name : 'Catalogo'}</h1>
@@ -140,8 +141,8 @@ export function catalogView({ router }) {
 
   function tabsHtml() {
     const r = rootOf(S.cat);
-    return String(html`<a class="chip ${!S.cat ? 'is-active' : ''}" href="/catalogo${location.search}" role="tab" aria-selected="${!S.cat}">Tutto <span class="count num">${pad(store.products.length)}</span></a>
-      ${store.roots().map((c) => html`<a class="chip ${r && r.id === c.id ? 'is-active' : ''}" href="/catalogo/${c.slug}" role="tab" aria-selected="${!!(r && r.id === c.id)}">${c.name} <span class="count num">${pad(store.branchCount(c.id))}</span></a>`)}`);
+    return String(html`<a class="chip ${!S.cat ? 'is-active' : ''}" href="${link(`/catalogo${location.search}`)}" role="tab" aria-selected="${!S.cat}">Tutto <span class="count num">${pad(store.products.length)}</span></a>
+      ${store.roots().map((c) => html`<a class="chip ${r && r.id === c.id ? 'is-active' : ''}" href="${link(`/catalogo/${c.slug}`)}" role="tab" aria-selected="${!!(r && r.id === c.id)}">${c.name} <span class="count num">${pad(store.branchCount(c.id))}</span></a>`)}`);
   }
 
   function subcatsHtml() {
@@ -149,8 +150,8 @@ export function catalogView({ router }) {
     if (!r) return '';
     const kids = store.children(r.id);
     if (!kids.length) return '';
-    return String(html`<a class="chip ${S.cat.id === r.id ? 'is-active' : ''}" href="/catalogo/${r.slug}">Tutto ${r.name}</a>
-      ${kids.map((k) => html`<a class="chip ${S.cat.id === k.id || store.ancestors(S.cat.id).some((a) => a.id === k.id) ? 'is-active' : ''}" href="/catalogo/${k.slug}">${k.name} <span class="count num">${pad(store.branchCount(k.id))}</span></a>`)}`);
+    return String(html`<a class="chip ${S.cat.id === r.id ? 'is-active' : ''}" href="${link(`/catalogo/${r.slug}`)}">Tutto ${r.name}</a>
+      ${kids.map((k) => html`<a class="chip ${S.cat.id === k.id || store.ancestors(S.cat.id).some((a) => a.id === k.id) ? 'is-active' : ''}" href="${link(`/catalogo/${k.slug}`)}">${k.name} <span class="count num">${pad(store.branchCount(k.id))}</span></a>`)}`);
   }
 
   function activeHtml() {

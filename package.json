@@ -12,7 +12,9 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "seed": "node server/seed/cli.js",
-    "reset-password": "node server/cli/reset-password.js"
+    "reset-password": "node server/cli/reset-password.js",
+    "export": "node server/cli/export.js",
+    "anteprima": "node server/cli/export.js --anteprima"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

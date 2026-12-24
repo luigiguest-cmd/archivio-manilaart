@@ -40,6 +40,8 @@ Durante lo sviluppo, `npm run dev` riavvia il server a ogni modifica.
 
 ## Comandi
 
+Per esportare il sito pubblico in una cartella, vedi [Pubblicare su GitHub Pages](#pubblicare-su-github-pages).
+
 ```bash
 npm run seed
 ```
@@ -74,6 +76,66 @@ Reimposta la password del primo amministratore e chiude tutte le sessioni aperte
 
 Scorciatoie: <kbd>N</kbd> nuovo oggetto, <kbd>/</kbd> cerca.
 
+## Pubblicare su GitHub Pages
+
+GitHub Pages pubblica solo file statici, quindi l'area riservata resta sul tuo computer. Il sito pubblico, invece, si esporta in una cartella con un solo comando:
+
+```bash
+npm run export
+```
+
+Il comando crea (o riscrive) la cartella `docs/` con tutto il necessario:
+
+- una pagina per la home, il catalogo, ogni categoria, ogni oggetto e i preferiti, ciascuna con titolo, descrizione e immagine per i social;
+- i dati in file JSON;
+- le sole immagini degli oggetti pubblicati;
+- `404.html` e `sitemap.xml`.
+
+Le bozze, gli oggetti archiviati, le note interne e l'area riservata non vengono copiati.
+
+**La prima volta**, su GitHub: *Settings → Pages → Build and deployment → Deploy from a branch*, branch `main`, cartella `/docs`.
+
+**Ogni volta che aggiorni il catalogo:**
+
+1. avvia `npm start` e modifica gli oggetti da `/admin`;
+2. esporta:
+
+   ```bash
+   npm run export
+   ```
+
+3. pubblica la cartella:
+
+   ```bash
+   git add docs
+   ```
+
+   ```bash
+   git commit -m "Aggiorna il sito"
+   ```
+
+   ```bash
+   git push
+   ```
+
+Dopo un paio di minuti il sito è online su `https://<utente>.github.io/<repository>/`.
+
+Per controllare il risultato prima di pubblicarlo:
+
+```bash
+npm run anteprima
+```
+
+Il comando esporta e apre la cartella su <http://localhost:4000/>, con gli stessi indirizzi che avrà su GitHub Pages.
+
+**Indirizzo del sito.** Il comando lo ricava dal repository GitHub. Con un dominio personalizzato impostato in *Settings → Pages*, GitHub aggiunge il file `docs/CNAME`; il comando lo conserva e usa quel dominio. Per indicarlo a mano:
+
+```bash
+npm run export -- --url https://www.esempio.it/
+```
+
+**Altre opzioni.** `--out cartella` esporta altrove, per esempio per un altro hosting statico. `--porta 4100` cambia la porta dell'anteprima. Per sicurezza il comando non cancella mai una cartella che contiene file non suoi.
+
 ## Dati e backup
 
 Tutto si trova in `data/` (o in `DATA_DIR`):
@@ -87,18 +149,20 @@ Per un backup completo copia l'intera cartella a server fermo. In alternativa sc
 
 ```
 server/
-  index.js          avvio Express, pagine e file statici
+  index.js          avvio del server
+  app.js            applicazione Express: API, pagine e file statici
   db.js             schema SQLite, migrazioni, ordinamenti per categoria
   auth.js           password (scrypt), sessioni, protezione CSRF, limiti di accesso
   routes/public.js  API del sito  (/api/…)
   routes/admin.js   API riservate (/api/admin/…)
   seed/             catalogo dimostrativo con immagini generate
+  cli/              export (sito statico) e reset-password
 public/
   index.html        sito pubblico
   admin.html        area riservata
   assets/css/       base.css (token e componenti comuni), site.css, admin.css
   assets/js/shared/ icone, animazioni, gesti, notifiche
-  assets/js/site/   router, viste e scheda prodotto del sito
+  assets/js/site/   router, viste e scheda prodotto del sito (paths.js adatta gli indirizzi alla cartella di pubblicazione)
   assets/js/admin/  router, viste, riordino, elaborazione immagini
 ```
 

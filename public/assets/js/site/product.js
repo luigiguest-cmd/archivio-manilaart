@@ -8,6 +8,7 @@ import { store } from './store.js';
 import { cardHtml, priceHtml, findMedia } from './card.js';
 import { openInquiry } from './inquiry.js';
 import { openLightbox } from './lightbox.js';
+import { link } from './paths.js';
 
 const mobile = () => window.matchMedia('(max-width: 900px)').matches;
 
@@ -69,7 +70,7 @@ function infoHtml(p, ctx) {
   return html`<div class="pd__grab" aria-hidden="true"></div>
     <div class="pd__top mono" data-in>
       <span>N° ${p.code}</span>
-      <span>${cats.slice(0, 2).map((c, i) => html`${i ? ' · ' : ''}<a href="/catalogo/${c.slug}">${c.name}</a>`)}</span>
+      <span>${cats.slice(0, 2).map((c, i) => html`${i ? ' · ' : ''}<a href="${link(`/catalogo/${c.slug}`)}">${c.name}</a>`)}</span>
     </div>
     <h1 class="pd__title display" data-in>${p.title}</h1>
     ${p.subtitle ? html`<p class="pd__sub" data-in>${p.subtitle}</p>` : ''}
@@ -89,11 +90,11 @@ function infoHtml(p, ctx) {
     </section>
     <section class="pd__block" data-in><span class="label">Scheda</span>${specsHtml(p)}</section>
     <section class="pd__block" data-care hidden><span class="label">Cura e manutenzione</span><div class="prose"></div></section>
-    ${p.tags.length ? html`<div class="pd__tags">${p.tags.map((t) => html`<a class="chip" href="/catalogo?q=${encodeURIComponent(t)}">${t}</a>`)}</div>` : ''}
+    ${p.tags.length ? html`<div class="pd__tags">${p.tags.map((t) => html`<a class="chip" href="${link(`/catalogo?q=${encodeURIComponent(t)}`)}">${t}</a>`)}</div>` : ''}
     <section class="pd__block" data-related hidden><span class="label">Potrebbe interessarti</span><div class="rail rail--sm"></div></section>
     <nav class="pd__pager" aria-label="Altri oggetti">
-      ${prev ? html`<a href="/oggetto/${prev.slug}" data-pager><span class="label">← Precedente</span><span class="display">${prev.title}</span></a>` : html`<span></span>`}
-      ${next ? html`<a href="/oggetto/${next.slug}" data-pager><span class="label">Successivo →</span><span class="display">${next.title}</span></a>` : ''}
+      ${prev ? html`<a href="${link(`/oggetto/${prev.slug}`)}" data-pager><span class="label">← Precedente</span><span class="display">${prev.title}</span></a>` : html`<span></span>`}
+      ${next ? html`<a href="${link(`/oggetto/${next.slug}`)}" data-pager><span class="label">Successivo →</span><span class="display">${next.title}</span></a>` : ''}
     </nav>`;
 }
 
@@ -433,7 +434,7 @@ export function createProductOverlay({ onRequestClose, getContextList }) {
 
   async function share() {
     const p = S.p;
-    const url = `${location.origin}/oggetto/${p.slug}`;
+    const url = location.origin + link(`/oggetto/${p.slug}`);
     if (navigator.share) {
       try { await navigator.share({ title: p.title, text: p.subtitle || p.title, url }); } catch { /* dismissed */ }
       return;

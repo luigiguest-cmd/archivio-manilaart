@@ -2,7 +2,7 @@ import { html } from '../shared/dom.js';
 import { icon } from '../shared/icons.js';
 import { toast } from '../shared/toast.js';
 import { store } from './store.js';
-import { createRouter, match } from './router.js';
+import { createRouter, match, current } from './router.js';
 import { renderHeader } from './header.js';
 import { createSearch } from './search.js';
 import { createProductOverlay } from './product.js';
@@ -10,6 +10,7 @@ import { homeView } from './views/home.js';
 import { catalogView } from './views/catalog.js';
 import { favoritesView, notFoundView } from './views/favorites.js';
 import { syncFav } from './views/common.js';
+import { link, STATIC } from './paths.js';
 
 const main = document.getElementById('view');
 let view = null;
@@ -34,16 +35,16 @@ function renderFooter(root) {
         ${!s.contactEmail && !s.contactPhone && !wa ? html`<li class="muted">Contatti in arrivo.</li>` : ''}
       </ul></div>
       <div><h4 class="label">Catalogo</h4><ul>
-        ${store.roots().map((c) => html`<li><a href="/catalogo/${c.slug}">${c.name}</a></li>`)}
+        ${store.roots().map((c) => html`<li><a href="${link(`/catalogo/${c.slug}`)}">${c.name}</a></li>`)}
       </ul></div>
       <div><h4 class="label">Archivio</h4><ul>
-        <li><a href="/catalogo">Tutti gli oggetti</a></li>
-        <li><a href="/preferiti">Preferiti</a></li>
+        <li><a href="${link('/catalogo')}">Tutti gli oggetti</a></li>
+        <li><a href="${link('/preferiti')}">Preferiti</a></li>
         <li><a href="#" data-foot-search>Cerca ${icon('search', 'i--sm')}</a></li>
       </ul></div>
     </div>
     <div class="ftr__word display" aria-hidden="true">${s.siteName}</div>
-    <div class="ftr__base mono"><span>© ${year} ${s.siteName}${s.footerNote ? ` · ${s.footerNote}` : ''}</span><a href="/admin" data-native>Area riservata</a></div>`);
+    <div class="ftr__base mono"><span>© ${year} ${s.siteName}${s.footerNote ? ` · ${s.footerNote}` : ''}</span>${STATIC ? '' : html`<a href="${link('/admin')}" data-native>Area riservata</a>`}</div>`);
   root.querySelector('[data-foot-search]').addEventListener('click', (e) => { e.preventDefault(); search.open(); });
 }
 
@@ -150,7 +151,7 @@ async function boot() {
     if (e.key === '/' && !typing && !search.isOpen) { e.preventDefault(); search.open(); }
   });
 
-  await handle(match(location.href), { nav: 'initial' });
+  await handle(current(), { nav: 'initial' });
   document.body.classList.remove('is-loading');
   if (new URLSearchParams(location.search).has('admin-saved')) toast('Modifiche pubblicate');
 }
